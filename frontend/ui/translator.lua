@@ -346,7 +346,11 @@ end
 function Translator:genSettingsMenu()
     local function genLanguagesItems(setting_name, default_checked_item)
         local items_table = {}
-        for lang_key, lang_name in ffiUtil.orderedPairs(SUPPORTED_LANGUAGES) do
+        local seen = {}
+        local function addLangItem(lang_key)
+            local lang_name = SUPPORTED_LANGUAGES[lang_key]
+            if not lang_name or seen[lang_key] then return end
+            seen[lang_key] = true
             table.insert(items_table, {
                 text_func = function()
                     return T("%1 (%2)", lang_name, lang_key)
@@ -359,6 +363,17 @@ function Translator:genSettingsMenu()
                     G_reader_settings:saveSetting(setting_name, lang_key)
                 end,
             })
+        end
+        -- Pin the most likely answers to the first screen — the book's language and
+        -- the current selection — so users aren't forced to scroll the full
+        -- alphabetical list of supported languages to reach a common choice.
+        addLangItem(self:getDocumentLanguage())
+        addLangItem(G_reader_settings:readSetting(setting_name) or default_checked_item)
+        if #items_table > 0 then
+            items_table[#items_table].separator = true
+        end
+        for lang_key in ffiUtil.orderedPairs(SUPPORTED_LANGUAGES) do
+            addLangItem(lang_key)
         end
         return items_table
     end

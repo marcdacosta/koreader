@@ -176,22 +176,6 @@ This is disabled in scroll mode. Switching from page mode with two columns to sc
                 },
             },
             {   -- ReaderTypeset
-                name = "sync_t_b_page_margins",
-                name_text = _("Sync T/B Margins"),
-                toggle = {C_("Sync T/B margins", "off"), C_("Sync T/B margins", "on")},
-                values = {0, 1},
-                default_value = 0,
-                event = "SyncPageTopBottomMargins",
-                args = {false, true},
-                hide_on_apply = true,
-                name_text_hold_callback = optionsutil.showValues,
-                help_text = _([[Keep top and bottom margins synchronized.
-- 'off' allows different top and bottom margins.
-- 'on' keeps top and bottom margins locked, ensuring text is vertically centered in the page.
-
-In the top menu → Settings → Status bar, you can choose whether the bottom margin applies from the bottom of the screen, or from above the status bar.]]),
-            },
-            {   -- ReaderTypeset
                 name = "t_page_margin",
                 name_text = _("Top Margin"),
                 buttonprogress = true,

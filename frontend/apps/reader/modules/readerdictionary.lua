@@ -113,7 +113,7 @@ function ReaderDictionary:init()
 
     self.default_layout = {
         { "prev_dict", "highlight", "next_dict" },
-        { "wikipedia",    "search",     "close" },
+        { "wikipedia", "translate", "search", "close" },
     }
     if Device:hasDPad() and Device:hasFewKeys() then
         table.insert(self.default_layout, 1, {"text_selection"})
@@ -951,6 +951,11 @@ function ReaderDictionary:_genDownloadDictionariesMenu()
                hash[v.name] = true
            end
         end
+        -- Rank by dictionary size (entry count) so the most complete dictionary
+        -- for a language is offered first, instead of raw source-file order
+        -- (which otherwise surfaces e.g. the tiny "CIA World Factbook" before a
+        -- real English dictionary).
+        table.sort(res, function(a, b) return (a.entries or 0) > (b.entries or 0) end)
         languages[lang_key] = res
     end
 

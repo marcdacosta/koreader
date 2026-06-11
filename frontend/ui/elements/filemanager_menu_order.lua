@@ -136,7 +136,6 @@ local order = {
         "more_tools",
     },
     more_tools = {
-        "auto_frontlight",
         "battery_statistics",
         "book_shortcuts",
         "synchronize_time",

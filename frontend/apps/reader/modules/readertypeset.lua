@@ -73,7 +73,10 @@ function ReaderTypeset:onReadSettings(config)
     self.unscaled_margins = { self.configurable.h_page_margins[1], self.configurable.t_page_margin,
                               self.configurable.h_page_margins[2], self.configurable.b_page_margin }
     self:onSetPageMargins(self.unscaled_margins)
-    self.sync_t_b_page_margins = self.configurable.sync_t_b_page_margins == 1 and true or false
+    -- Top and bottom margins are coupled by default (the "Sync T/B Margins" config-bar
+    -- toggle was removed in favor of a sensible default); only an explicitly saved 0
+    -- (e.g. set via a gesture or profile) keeps them independent.
+    self.sync_t_b_page_margins = self.configurable.sync_t_b_page_margins ~= 0
 
     if self.ui.document.is_txt then
         -- default to no fancy detection and formatting, leave lines as is
